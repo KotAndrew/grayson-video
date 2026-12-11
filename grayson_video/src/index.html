@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114"><meta name="description" content="Создавайте варианты видео прямо в браузере. Настройки скорости, кадра и цвета, сравнение метрик и экспорт MP4.">
+  <title>Grayson0x0 — варианты вашего видео</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./" aria-label="Grayson0x0, главная"><span class="brandmark">G</span>Grayson0x0</a><span class="edition">VIDEO STUDIO / 01</span><span class="local-badge"><i></i> Всё на вашем устройстве</span></header>
+<main>
+  <section class="intro"><div><div class="eyebrow">ОДНО ВИДЕО. НОВЫЕ ВЕРСИИ.</div><h1>Тот же сюжет.<br><span>Другой взгляд.</span></h1><p>Создавайте варианты ролика, управляйте изменениями<br class="desktop"> и сравнивайте результат по реальным метрикам.</p></div><div class="hero-art" aria-hidden="true"><div class="art-card card-back"><span>01</span><div class="landscape"></div></div><div class="art-card card-mid"><span>02</span><div class="landscape"></div></div><div class="art-card card-front"><span>03 <b>↗</b></span><div class="landscape"></div><small>GRAYSON0X0 STUDIO</small></div><span class="art-caption">CREATE. COMPARE. EXPORT.</span></div></section>
+  <div class="workspace">
+    <section class="source-panel panel"><div class="section-heading"><h2><span>01</span> Исходное видео</h2><button class="text-button" id="demo" type="button">Попробовать демо ↗</button></div>
+      <label id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Выбрать видео"><input id="file" type="file" accept="video/*,.mkv,.mov,.webm" hidden><span class="upload-icon">↥</span><strong>Перетащите видео сюда</strong><span>или нажмите, чтобы выбрать файл</span><small>MP4, MOV, WEBM, MKV · до 150 МБ</small></label>
+      <div id="source-preview" class="source-preview" hidden><video id="source-video" controls playsinline preload="metadata"></video><div class="file-info"><div><strong id="file-name"></strong><span id="file-details"></span></div><button id="replace" class="icon-button" type="button" aria-label="Заменить видео">↻</button></div></div>
+      <div class="privacy-note"><span>⌁</span><p>Видео остаётся у вас. Обработка выполняется в браузере, файлы не отправляются на сервер.</p></div>
+      <div class="source-meta" id="source-meta" hidden><span>SHA-256 исходника</span><code id="source-hash">Будет рассчитан при обработке</code></div>
+    </section>
+    <section class="settings-panel panel"><div class="section-heading"><h2><span>02</span> Настройки варианта</h2><span class="tiny-tag">MP4 / H.264</span></div>
+      <form id="settings"><fieldset id="options"><legend class="sr-only">Настройки обработки</legend>
+        <label class="field-title">Сила изменений</label><div class="presets" role="group" aria-label="Сила изменений"><button type="button" data-preset="gentle" aria-pressed="false">Мягко</button><button type="button" data-preset="normal" class="active" aria-pressed="true">Баланс</button><button type="button" data-preset="strong" aria-pressed="false">Заметно</button></div>
+        <div class="setting-row"><div><label class="field-title" for="count">Количество вариантов</label><small>Новый набор параметров для каждого</small></div><input id="count" type="number" min="1" max="10" value="3" required></div>
+        <div class="select-grid"><label>Формат кадра<select id="format"><option value="original">Как в исходнике</option><option value="reels">Вертикальный · 9:16</option><option value="square">Квадрат · 1:1</option></select></label><label>Разрешение<select id="resolution"><option value="720">До 720p · быстрее</option><option value="1080">До 1080p · детальнее</option></select></label></div>
+        <label class="quality-field">Качество MP4<select id="quality"><option value="20">Баланс качества и размера</option><option value="18">Выше качество · больше файл</option><option value="23">Компактный файл</option></select></label>
+        <div class="range-row"><label>Скорость <span>×</span></label><div><input id="speed-min" aria-label="Минимальная скорость" type="number" min="0.5" max="2" step="0.001" value="0.96" required><span>—</span><input id="speed-max" aria-label="Максимальная скорость" type="number" min="0.5" max="2" step="0.001" value="1.04" required></div></div>
+        <div class="range-row"><label>Масштаб кадра <span>×</span></label><div><input id="zoom-min" aria-label="Минимальный масштаб" type="number" min="0.8" max="1.3" step="0.001" value="0.97" required><span>—</span><input id="zoom-max" aria-label="Максимальный масштаб" type="number" min="0.8" max="1.3" step="0.001" value="1.06" required></div></div>
+        <div class="switches"><label class="switch"><input id="color" type="checkbox" checked><span></span><div>Цвет и контраст<small>Небольшие изменения оттенков</small></div></label><label class="switch"><input id="audio" type="checkbox" checked><span></span><div>Громкость звука<small>Темп всегда синхронен с видео</small></div></label><label class="switch"><input id="mirror" type="checkbox"><span></span><div>Зеркальные варианты<small>Может отразить текст в кадре</small></div></label></div>
+        <details class="advanced effects" open><summary>Пиксели и геометрия <span>↙</span></summary><div class="effect-controls">
+          <label class="switch"><input id="pixel-processing" type="checkbox" checked><span></span><div>Пиксельная переработка<small>Гамма, резкость и новое зерно каждого кадра</small></div></label>
+          <label class="control-row" for="pixel-strength">Интенсивность<select id="pixel-strength"><option value="1">Деликатно</option><option value="2">Средне</option><option value="3">Выраженно</option></select></label>
+          <label class="switch"><input id="micro-geometry" type="checkbox"><span></span><div>Микрогеометрия<small>Малый поворот и смещение; немного обрезает края</small></div></label>
+        </div></details>
+        <details class="advanced effects" open><summary>Тон и тембр звука <span>↙</span></summary><div class="effect-controls">
+          <label class="switch"><input id="pitch" type="checkbox" checked><span></span><div>Изменять высоту тона<small>Немного выше или ниже, с компенсацией длительности</small></div></label>
+          <label class="control-row" for="pitch-amount">Предел сдвига, центов<input id="pitch-amount" type="number" min="5" max="100" step="1" value="35" required></label>
+          <label class="switch"><input id="timbre" type="checkbox" checked><span></span><div>Небольшое изменение тембра<small>Мягкая эквализация и ограничитель пиков</small></div></label>
+          <p>100 центов = один полутон. По умолчанию сдвиг небольшой; перед публикацией прослушайте результат.</p>
+        </div></details>
+        <div class="metadata-note"><span>↻</span><div><strong>Новый набор метаданных</strong><small>Уникальный ID, дата экспорта, название и автор Grayson0x0 — для каждого файла.</small></div></div>
+        <details class="advanced"><summary>Проверка отличий <span>↙</span></summary><label>Минимальный MAE кадров<input id="min-mae" type="number" min="0" max="20" step="0.1" value="0.5" required></label><p>Среднее отличие RGB от 0 до 255 по пяти кадрам. При слишком близком результате — до четырёх попыток. 0 отключает порог. Сравнение с исходником и результатами текущей сессии.</p></details>
+      </fieldset><button type="submit" id="generate" class="primary" disabled>Создать варианты <span>↗</span></button><button type="button" id="cancel" class="cancel" hidden>Остановить обработку</button></form>
+      <div id="status" class="status" role="status" aria-live="polite">Добавьте видео, чтобы начать</div><progress id="progress" max="100" value="0" hidden aria-label="Прогресс обработки"></progress>
+    </section>
+  </div>
+  <section class="results-section" aria-labelledby="results-title"><div class="results-heading"><div><span class="eyebrow">ВАША КОЛЛЕКЦИЯ</span><h2 id="results-title">Готовые варианты <span id="result-count">0</span></h2></div><div class="result-actions"><button id="download-all" class="secondary accent" disabled>↓ Все видео + отчёт ZIP</button><button id="report" class="secondary" disabled>↓ Отчёт JSON</button></div></div><div id="results" class="results"><div class="empty-state"><span>↳</span><div><strong>Здесь появятся новые версии</strong><p>Для каждого ролика — предпросмотр, параметры и измеренные отличия.</p></div><span class="empty-number">01 / ∞</span></div></div></section>
+  <section class="metrics-note"><span class="info-icon">i</span><div><strong>Разные файлы — измеримые изменения</strong><p>Хэш показывает различие файлов, MAE — изменение пикселей, dHash — структуры кадра. Это не «процент уникальности»: метрики считаются по пяти кадрам и не гарантируют, что Instagram распознает ролик как новый контент.</p></div></section>
+</main>
+<footer><span class="brand-small">Grayson0x0</span><span>Сделано для ваших идей.</span><a href="./guide.html">Как запустить на GitHub ↗</a></footer>
+<script type="module" src="./app.js"></script>
+</body></html>

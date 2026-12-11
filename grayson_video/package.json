@@ -1,0 +1,17 @@
+{
+  "name": "grayson0x0-video-studio",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Local video variations and measured frame comparisons, ready for GitHub Pages",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "dev": "npm run build && npm start",
+    "test": "node --test tests/metrics.test.mjs tests/metadata.test.mjs tests/audio-zip.test.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/metadata-browser.mjs && node tests/effects-browser.mjs"
+  },
+  "dependencies": {"@ffmpeg/core": "0.12.10", "@ffmpeg/ffmpeg": "0.12.15"},
+  "devDependencies": {"@playwright/test": "1.65.1"},
+  "engines": {"node": ">=22"}
+}
